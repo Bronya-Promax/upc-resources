@@ -1,0 +1,11 @@
+# LaTeX build products. Keep the editable source and final figures.
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.bbl
+*.blg
+main.pdf

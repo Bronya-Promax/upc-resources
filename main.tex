@@ -1,0 +1,99 @@
+\documentclass[12pt,a4paper]{article}
+
+% Compile with XeLaTeX (see latexmkrc).
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}   % on non-Windows systems: TeX Gyre Termes
+\usepackage{indentfirst}
+\setlength{\parindent}{2em}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{physics}  % \qty conflicts with siunitx; resolved below
+\usepackage{siunitx}
+\AtBeginDocument{\RenewCommandCopy{\qty}{\SI}}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{bm}
+\usepackage{fancyhdr}
+\usepackage{titlesec} % section title formats
+\usepackage{titletoc} % table-of-contents formats
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cases}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black,
+    pdfborder={0 0 0},
+    pdfsubject={The University Physics Competition}
+}
+
+\input{contents/info.tex}
+\hypersetup{pdftitle={\UPCTitle},pdfauthor={},pdfcreator={},pdfkeywords={}}
+
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+
+% Page geometry
+\geometry{left=2.5cm,right=2.5cm,top=3cm,bottom=2.5cm,headheight=15pt}
+\singlespacing
+
+% The team number appears at the top of every page.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textit{Problem \UPCProblem}}
+\fancyhead[C]{\textit{The University Physics Competition, Team \UPCTeamNumber}}
+\fancyhead[R]{\textit{Page \thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{upcfirst}{
+    \fancyhf{}
+    \fancyhead[L]{\textit{Problem \UPCProblem}}
+    \fancyhead[C]{\textit{Team \UPCTeamNumber}}
+}
+
+% Section title formats - left aligned
+\titleformat{\section}{\Large\bfseries\raggedright}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries\raggedright}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\itshape\raggedright}{\thesubsubsection}{1em}{}
+
+% List spacing
+\setlist[enumerate]{itemsep=0pt, parsep=0pt, topsep=5pt}
+\setlist[itemize]{itemsep=0pt, parsep=0pt, topsep=5pt}
+
+% Title block (first page: team number, problem, title, summary - nothing else)
+\title{\bfseries \UPCTitle}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{upcfirst}
+
+\renewcommand{\abstractname}{Summary}
+\begin{abstract}
+    \noindent\input{contents/summary.tex}
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+\input{contents/body.tex}
+\input{contents/references.tex}
+
+% If needed, add a derivation or code appendix here. Explain every method
+% and result needed for judging in the main text.
+% \appendix
+% \section{Supplementary material}
+
+% If generative AI was used in writing the paper, include this report
+% at the very end, after references and any appendices.
+% \clearpage
+% \input{contents/ai-use.tex}
+
+\end{document}
